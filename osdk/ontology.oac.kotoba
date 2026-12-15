@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-cofog-07.4
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vectorsurveycoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-cofog-07.4")
+  (:iri-base "https://itonami.cloud/ns/vector-survey-coordination#")
+
+  (class :vector-survey-coordination/EnvironmentalReading
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/readingId)
+    (:required [:vector-survey-coordination/readingId :vector-survey-coordination/sensorType :vector-survey-coordination/measuredValue :vector-survey-coordination/unitOfMeasure :vector-survey-coordination/capturedAt :vector-survey-coordination/geographicZone :vector-survey-coordination/isVerified :vector-survey-coordination/surveyLogId])
+    (:invariant "Every EnvironmentalReading must have a non-empty sensorType, a valid measuredValue, and a capturedAt timestamp; readings without sensor prov")
+    (:meaning "Ensures every environmental reading is tied to a verified sensor source and geographic zone before acceptance."))
+
+  (class :vector-survey-coordination/VectorSurveyLog
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/surveyLogId)
+    (:required [:vector-survey-coordination/surveyLogId :vector-survey-coordination/surveyDate :vector-survey-coordination/surveyZone :vector-survey-coordination/totalReadings :vector-survey-coordination/riskAssessment :vector-survey-coordination/governorDecision :vector-survey-coordination/isApproved :vector-survey-coordination/policyId])
+    (:invariant "A VectorSurveyLog cannot transition to isApproved=true unless its governing GovernorPolicy.checkCount checks have all returned pass; any fai")
+    (:meaning "Enforces that no survey operation proceeds without passing all governor checks defined by the active policy."))
+
+  (class :vector-survey-coordination/ServiceVisitSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/scheduleId)
+    (:required [:vector-survey-coordination/scheduleId :vector-survey-coordination/targetZone :vector-survey-coordination/scheduledDate :vector-survey-coordination/triggeringSurveyId :vector-survey-coordination/priorityLevel :vector-survey-coordination/status :vector-survey-coordination/surveyLogId])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must never be modified or deleted; any mutation attempt on a sealed entry raises a governor violat")
+    (:meaning "Guarantees the audit ledger is immutable once sealed, preserving the integrity of the surveillance record chain."))
+
+  (class :vector-survey-coordination/OutbreakSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/signalId)
+    (:required [:vector-survey-coordination/signalId :vector-survey-coordination/detectedAt :vector-survey-coordination/severityLevel :vector-survey-coordination/affectedZone :vector-survey-coordination/sourceSurveyId :vector-survey-coordination/isEscalated :vector-survey-coordination/surveyLogId])
+    (:invariant "An OutbreakSignal is created only when a VectorSurveyLog's riskAssessment equals 'high' or when consecutive readings show a statistically si")
+    (:meaning "Defines the conditions under which survey data triggers an outbreak signal escalation."))
+
+  (class :vector-survey-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/ledgerEntryId)
+    (:required [:vector-survey-coordination/ledgerEntryId :vector-survey-coordination/operationType :vector-survey-coordination/actorIdentity :vector-survey-coordination/occurredAt :vector-survey-coordination/governorCheckResult :vector-survey-coordination/isImmutable :vector-survey-coordination/surveyLogId])
+    (:invariant "When the active GovernorPolicy.requiresHumanApproval is true, no ActionType targeting VectorSurveyLog or OutbreakSignal may set isApproved o")
+    (:meaning "Ensures that operations requiring human oversight cannot auto-commit."))
+
+  (class :vector-survey-coordination/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:vector-survey-coordination/DomainGovernedArtifact])
+    (:primary-key :vector-survey-coordination/policyId)
+    (:required [:vector-survey-coordination/policyId :vector-survey-coordination/policyName :vector-survey-coordination/checkCount :vector-survey-coordination/isActive :vector-survey-coordination/lastModifiedAt :vector-survey-coordination/requiresHumanApproval])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A configuration record defining the set of checks and constraints the public-health governor applies before allowing survey operations to proceed."))
+
+  (relation :vector-survey-coordination/surveyContainsReading
+    (:from :vector-survey-coordination/VectorSurveyLog)
+    (:to :vector-survey-coordination/EnvironmentalReading)
+    (:foreign-key :vector-survey-coordination/surveyLogId))
+
+  (relation :vector-survey-coordination/surveyTriggersSchedule
+    (:from :vector-survey-coordination/VectorSurveyLog)
+    (:to :vector-survey-coordination/ServiceVisitSchedule)
+    (:foreign-key :vector-survey-coordination/surveyLogId))
+
+  (relation :vector-survey-coordination/surveyEscalatesSignal
+    (:from :vector-survey-coordination/VectorSurveyLog)
+    (:to :vector-survey-coordination/OutbreakSignal)
+    (:foreign-key :vector-survey-coordination/surveyLogId))
+
+  (relation :vector-survey-coordination/operationRecordedInLedger
+    (:from :vector-survey-coordination/VectorSurveyLog)
+    (:to :vector-survey-coordination/AuditLedgerEntry)
+    (:foreign-key :vector-survey-coordination/surveyLogId))
+
+  (relation :vector-survey-coordination/policyGovernsOperation
+    (:from :vector-survey-coordination/GovernorPolicy)
+    (:to :vector-survey-coordination/VectorSurveyLog)
+    (:foreign-key :vector-survey-coordination/policyId))
+
+  (action :vector-survey-coordination/log-environmental-reading
+    (:target :vector-survey-coordination/EnvironmentalReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new sensor-grounded environmental reading from the survey robot, subject to governor verification before commit."))
+
+  (action :vector-survey-coordination/create-vector-survey-log
+    (:target :vector-survey-coordination/VectorSurveyLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new survey log entry aggregating readings from a completed field operation, routed through the governor decision pipeline."))
+
+  (action :vector-survey-coordination/propose-service-visit
+    (:target :vector-survey-coordination/ServiceVisitSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a proposed service visit schedule based on survey findings, requiring governor approval before confirmation."))
+
+  (action :vector-survey-coordination/escalate-outbreak-signal
+    (:target :vector-survey-coordination/OutbreakSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and escalates an outbreak signal when survey data indicates potential disease outbreak conditions."))
+
+  (action :vector-survey-coordination/seal-audit-ledger-entry
+    (:target :vector-survey-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification and ensuring append-only integrity."))
+
+  (action :vector-survey-coordination/activate-governor-policy
+    (:target :vector-survey-coordination/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a governor policy configuration so that it governs subsequent survey operations."))
+
+)
