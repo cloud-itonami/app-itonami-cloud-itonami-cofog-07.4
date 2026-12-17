@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace proposeServiceVisit {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,44 +53,32 @@ export namespace proposeServiceVisit {
       nullable: false;
       type: 'string';
     };
-    priorityLevel: {
-      displayName: 'PriorityLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    scheduledDate: {
-      displayName: 'ScheduledDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    scheduleId: {
-      displayName: 'ScheduleId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    surveyLogId: {
-      displayName: 'SurveyLogId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetZone: {
-      displayName: 'TargetZone';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    triggeringSurveyId: {
-      displayName: 'TriggeringSurveyId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +98,15 @@ export namespace proposeServiceVisit {
   };
 
   /**
-   * Generates a proposed service visit schedule based on survey findings, requiring governor approval before confirmation.
+   * Confirm COFOG-07.4 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +115,15 @@ export namespace proposeServiceVisit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduleId: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly surveyLogId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly targetZone: ActionParam.PrimitiveType<'string'>;
-
-    readonly triggeringSurveyId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace proposeServiceVisit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a proposed service visit schedule based on survey findings, requiring governor approval before confirmation.
+     * Confirm COFOG-07.4 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: proposeServiceVisit.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<proposeServiceVisit.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Generates a proposed service visit schedule based on survey findings, requiring governor approval before confirmation.
+ * Confirm COFOG-07.4 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
- * @param {ActionParam.PrimitiveType<"string">} scheduleId
- * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"string">} [surveyLogId]
- * @param {ActionParam.PrimitiveType<"string">} targetZone
- * @param {ActionParam.PrimitiveType<"string">} triggeringSurveyId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface proposeServiceVisit extends ActionDefinition<proposeServiceVisit.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'proposeServiceVisit';
-    description: 'Generates a proposed service visit schedule based on survey findings, requiring governor approval before confirmation.';
-    displayName: 'Propose Service Visit';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm COFOG-07.4 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ServiceVisitSchedule: {
+      Cofog074SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: proposeServiceVisit.ParamsDefinition;
-    rid: 'ri.action.propose-service-visit';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'propose-service-visit';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: proposeServiceVisit.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'proposeServiceVisit';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'propose-service-visit';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const proposeServiceVisit: proposeServiceVisit = {
-  apiName: 'proposeServiceVisit',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'propose-service-visit',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

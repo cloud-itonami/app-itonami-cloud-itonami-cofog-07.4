@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VectorSurveyLog } from './VectorSurveyLog.js';
+import type { Cofog074SchemeEntry } from './Cofog074SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnvironmentalReading {
+export namespace Cofog074Receipt {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'geographicZone'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'measuredValue'
-    | 'readingId'
-    | 'sensorType'
-    | 'surveyLogId'
-    | 'unitOfMeasure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly surveyLog: $SingleLinkAccessor<VectorSurveyLog>;
+    readonly schemeEntry: $SingleLinkAccessor<Cofog074SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,51 +64,45 @@ export namespace EnvironmentalReading {
     /**
      *   property status: active
      *
-     *   display name: 'GeographicZone'
-     */
-    readonly geographicZone: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorType'
+     *   display name: 'RootCid'
      */
-    readonly sensorType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyLogId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly surveyLogId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'StorageBackend'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace EnvironmentalReading {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnvironmentalReading, EnvironmentalReading.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog074Receipt, Cofog074Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalReading.Props = keyof EnvironmentalReading.Props,
-  > = $Osdk.Instance<EnvironmentalReading, OPTIONS, K>;
+    K extends keyof Cofog074Receipt.Props = keyof Cofog074Receipt.Props,
+  > = $Osdk.Instance<Cofog074Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalReading.Props = keyof EnvironmentalReading.Props,
+    K extends keyof Cofog074Receipt.Props = keyof Cofog074Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnvironmentalReading extends $ObjectTypeDefinition {
+export interface Cofog074Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnvironmentalReading';
-  primaryKeyApiName: 'readingId';
+  apiName: 'Cofog074Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnvironmentalReading.ObjectSet;
-    props: EnvironmentalReading.Props;
-    linksType: EnvironmentalReading.Links;
-    strictProps: EnvironmentalReading.StrictProps;
-    requiredProps: 'readingId';
-    apiName: 'EnvironmentalReading';
-    description: 'A single sensor-grounded measurement of mosquito density, temperature, humidity, or other environmental parameters captured by the survey robot during a field operation.';
-    displayName: 'Environmental Reading';
+    objectSet: Cofog074Receipt.ObjectSet;
+    props: Cofog074Receipt.Props;
+    linksType: Cofog074Receipt.Links;
+    strictProps: Cofog074Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Cofog074Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for COFOG-07.4.';
+    displayName: 'COFOG-07.4 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,24 @@ export interface EnvironmentalReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      surveyLog: $ObjectMetadata.Link<VectorSurveyLog, false>;
+      schemeEntry: $ObjectMetadata.Link<Cofog074SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'readingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,51 +199,45 @@ export interface EnvironmentalReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeographicZone'
-       */
-      geographicZone: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'ReceiptId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      readingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorType'
+       *   display name: 'RootCid'
        */
-      sensorType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyLogId'
+       *   display name: 'SchemeEntryId'
        */
-      surveyLogId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'StorageBackend'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface EnvironmentalReading extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EnvironmentalReading';
+    rid: 'ri.Cofog074Receipt';
     status: 'ACTIVE';
-    titleProperty: 'readingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnvironmentalReading = {
+export const Cofog074Receipt = {
   type: 'object',
-  apiName: 'EnvironmentalReading',
+  apiName: 'Cofog074Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'readingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnvironmentalReading',
+    rid: 'ri.Cofog074Receipt',
   },
-} satisfies EnvironmentalReading & { internalDoNotUseMetadata: { rid: string } } as EnvironmentalReading;
+} satisfies Cofog074Receipt & { internalDoNotUseMetadata: { rid: string } } as Cofog074Receipt;
