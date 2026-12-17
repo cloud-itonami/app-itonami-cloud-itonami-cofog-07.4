@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logEnvironmentalReading {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,52 +53,40 @@ export namespace logEnvironmentalReading {
       nullable: false;
       type: 'string';
     };
-    geographicZone: {
-      displayName: 'GeographicZone';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    measuredValue: {
-      displayName: 'MeasuredValue';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
-    readingId: {
-      displayName: 'ReadingId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sensorType: {
-      displayName: 'SensorType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    surveyLogId: {
-      displayName: 'SurveyLogId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,10 +104,16 @@ export namespace logEnvironmentalReading {
   };
 
   /**
-   * Records a new sensor-grounded environmental reading from the survey robot, subject to governor verification before commit.
+   * Deterministically register a COFOG-07.4 concept node from the official codebook.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,21 +121,17 @@ export namespace logEnvironmentalReading {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly geographicZone?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly measuredValue: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly readingId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sensorType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surveyLogId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace logEnvironmentalReading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new sensor-grounded environmental reading from the survey robot, subject to governor verification before commit.
+     * Deterministically register a COFOG-07.4 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logEnvironmentalReading.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logEnvironmentalReading.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records a new sensor-grounded environmental reading from the survey robot, subject to governor verification before commit.
+ * Deterministically register a COFOG-07.4 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [geographicZone]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"double">} measuredValue
- * @param {ActionParam.PrimitiveType<"string">} readingId
- * @param {ActionParam.PrimitiveType<"string">} sensorType
- * @param {ActionParam.PrimitiveType<"string">} [surveyLogId]
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logEnvironmentalReading extends ActionDefinition<logEnvironmentalReading.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logEnvironmentalReading';
-    description: 'Records a new sensor-grounded environmental reading from the survey robot, subject to governor verification before commit.';
-    displayName: 'Log Environmental Reading';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a COFOG-07.4 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      EnvironmentalReading: {
+      Cofog074ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logEnvironmentalReading.ParamsDefinition;
-    rid: 'ri.action.log-environmental-reading';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-environmental-reading';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: logEnvironmentalReading.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'logEnvironmentalReading';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'log-environmental-reading';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logEnvironmentalReading: logEnvironmentalReading = {
-  apiName: 'logEnvironmentalReading',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'log-environmental-reading',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

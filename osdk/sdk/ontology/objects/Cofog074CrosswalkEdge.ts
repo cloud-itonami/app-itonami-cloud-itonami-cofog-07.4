@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VectorSurveyLog } from './VectorSurveyLog.js';
+import type { Cofog074ConceptNode } from './Cofog074ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OutbreakSignal {
+export namespace Cofog074CrosswalkEdge {
   export type PropertyKeys =
-    | 'affectedZone'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'severityLevel'
-    | 'signalId'
-    | 'sourceSurveyId'
-    | 'surveyLogId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceSurvey: $SingleLinkAccessor<VectorSurveyLog>;
+    readonly sourceConcept: $SingleLinkAccessor<Cofog074ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedZone'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedZone: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace OutbreakSignal {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace OutbreakSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'MappingRelation'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceSurveyId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sourceSurveyId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyLogId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly surveyLogId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace OutbreakSignal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OutbreakSignal, OutbreakSignal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog074CrosswalkEdge, Cofog074CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutbreakSignal.Props = keyof OutbreakSignal.Props,
-  > = $Osdk.Instance<OutbreakSignal, OPTIONS, K>;
+    K extends keyof Cofog074CrosswalkEdge.Props = keyof Cofog074CrosswalkEdge.Props,
+  > = $Osdk.Instance<Cofog074CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutbreakSignal.Props = keyof OutbreakSignal.Props,
+    K extends keyof Cofog074CrosswalkEdge.Props = keyof Cofog074CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OutbreakSignal extends $ObjectTypeDefinition {
+export interface Cofog074CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OutbreakSignal';
-  primaryKeyApiName: 'signalId';
+  apiName: 'Cofog074CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OutbreakSignal.ObjectSet;
-    props: OutbreakSignal.Props;
-    linksType: OutbreakSignal.Links;
-    strictProps: OutbreakSignal.StrictProps;
-    requiredProps: 'signalId';
-    apiName: 'OutbreakSignal';
-    description: 'An escalation record generated when survey data indicates potential disease outbreak conditions requiring immediate public-health response.';
-    displayName: 'Outbreak Signal';
+    objectSet: Cofog074CrosswalkEdge.ObjectSet;
+    props: Cofog074CrosswalkEdge.Props;
+    linksType: Cofog074CrosswalkEdge.Links;
+    strictProps: Cofog074CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Cofog074CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting COFOG-07.4 concepts to external registries.';
+    displayName: 'COFOG-07.4 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface OutbreakSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSurvey: $ObjectMetadata.Link<VectorSurveyLog, false>;
+      sourceConcept: $ObjectMetadata.Link<Cofog074ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'signalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedZone'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedZone: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +193,9 @@ export interface OutbreakSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface OutbreakSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'MappingRelation'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceSurveyId'
+       *   display name: 'TargetConceptCode'
        */
-      sourceSurveyId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyLogId'
+       *   display name: 'TargetSchemeCode'
        */
-      surveyLogId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface OutbreakSignal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OutbreakSignal';
+    rid: 'ri.Cofog074CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'signalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OutbreakSignal = {
+export const Cofog074CrosswalkEdge = {
   type: 'object',
-  apiName: 'OutbreakSignal',
+  apiName: 'Cofog074CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'signalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OutbreakSignal',
+    rid: 'ri.Cofog074CrosswalkEdge',
   },
-} satisfies OutbreakSignal & { internalDoNotUseMetadata: { rid: string } } as OutbreakSignal;
+} satisfies Cofog074CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Cofog074CrosswalkEdge;
